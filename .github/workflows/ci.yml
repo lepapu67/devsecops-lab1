@@ -88,8 +88,8 @@ jobs:
         env:
           PROD_SECRET: ${{ secrets.API_SECRET_KEY }}
         run: |
-          scp -o StrictHostKeyChecking=no -i ~/.ssh/devsecops-prod.pem app-prod.tar.gz ubuntu@${{ secrets.EC2_PROD_HOST }}:/tmp/
-          ssh -o StrictHostKeyChecking=no -i ~/.ssh/devsecops-prod.pem ubuntu@${{ secrets.EC2_PROD_HOST }} "
+          scp -o StrictHostKeyChecking=no -i ~/.ssh/prod-key-pem app-prod.tar.gz ubuntu@${{ secrets.EC2_PROD_HOST }}:/tmp/
+          ssh -o StrictHostKeyChecking=no -i ~/.ssh/prod-key-pem ubuntu@${{ secrets.EC2_PROD_HOST }} "
             docker load < /tmp/app-prod.tar.gz
             rm -f /tmp/app-prod.tar.gz
             docker stop app-produccion || true
